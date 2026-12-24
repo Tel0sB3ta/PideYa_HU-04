@@ -1,6 +1,0 @@
-OK - El administrador ve los cinco productos, incluidos los inactivos.
-OK - POST CambiarEstado modifica el estado y redirige al listado.
-OK - El menú del estudiante excluye Café americano y Jugo de naranja.
-OK - Activar devuelve el producto al menú del estudiante.
-OK - Identificador desconocido: 404; POST sin token: 400; GET de modificación: 405.
-Todas las verificaciones pasaron. Capturas: docs/evidencias
