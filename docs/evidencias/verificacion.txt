@@ -1,0 +1,7 @@
+OK - GET admin muestra cinco productos.
+OK - GET estudiante excluye productos inactivos.
+OK - POST desactiva producto y redirige.
+OK - El estudiante solo ve los tres productos activos después del cambio.
+OK - POST reactiva y vuelve a mostrar el producto.
+OK - ID desconocido: 404; POST sin token: 400; GET de modificación: 405.
+Todas las verificaciones HTTP pasaron.

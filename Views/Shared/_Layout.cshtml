@@ -1,0 +1,37 @@
+@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    var esAdmin = controlador == "MenuAdmin";
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | PideYa</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topbar">
+        <div class="header-inner">
+            <a class="brand" asp-controller="Menu" asp-action="Index">
+                <span class="brand-mark" aria-hidden="true">P</span>
+                <span>PideYa<span class="brand-period">.</span></span>
+            </a>
+            <nav aria-label="Navegación principal">
+                <a class="nav-link @(!esAdmin ? "selected" : "")" asp-controller="Menu" asp-action="Index" aria-current="@(!esAdmin ? "page" : null)">Menú estudiantil</a>
+                <a class="nav-link @(esAdmin ? "selected" : "")" asp-controller="MenuAdmin" asp-action="Index" aria-current="@(esAdmin ? "page" : null)">Administrar menú</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+    <footer>
+        <div class="container footer-inner">
+            <span>PideYa · Cafetería universitaria</span>
+            <span>AYD1 · HU-04</span>
+        </div>
+    </footer>
+</body>
+</html>

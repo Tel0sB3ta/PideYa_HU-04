@@ -1,0 +1,54 @@
+@model IReadOnlyList<Producto>
+@{
+    ViewData["Title"] = "Administración del menú";
+    var cultura = CultureInfo.GetCultureInfo("es-GT");
+    var activos = Model.Count(p => p.Activo);
+}
+<section class="page-heading">
+    <div>
+        <h1>Administración del menú</h1>
+        <p>Controla qué productos están disponibles para los estudiantes.</p>
+    </div>
+    <a class="secondary-button" asp-controller="Menu" asp-action="Index">Ver menú estudiantil <span aria-hidden="true">→</span></a>
+</section>
+
+<section class="stats" aria-label="Resumen del menú">
+    <div class="stat"><span>Productos totales</span><strong>@Model.Count</strong></div>
+    <div class="stat"><span><i class="dot green"></i> Activos</span><strong>@activos</strong></div>
+    <div class="stat"><span><i class="dot gray"></i> Inactivos</span><strong>@(Model.Count - activos)</strong></div>
+</section>
+
+@if (TempData["Mensaje"] is string mensaje)
+{
+    <div class="notice" role="status"><span aria-hidden="true">✓</span> @mensaje</div>
+}
+
+<section class="surface">
+    <div class="surface-header">
+        <h2>Productos de la cafetería</h2>
+        <p>Los cambios se reflejan de inmediato en el menú estudiantil.</p>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr><th scope="col">Producto</th><th scope="col">Precio</th><th scope="col">Estado</th><th scope="col">Acción</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var producto in Model)
+                {
+                    <tr data-product-id="@producto.Id">
+                        <td><span class="product-name">@producto.Nombre</span><small>Producto #@producto.Id</small></td>
+                        <td class="price">Q @producto.Precio.ToString("N2", cultura)</td>
+                        <td><span class="status @(producto.Activo ? "active" : "inactive")"><i class="dot @(producto.Activo ? "green" : "gray")"></i>@(producto.Activo ? "Activo" : "Inactivo")</span></td>
+                        <td>
+                            <form asp-controller="MenuAdmin" asp-action="CambiarEstado" asp-antiforgery="true" method="post">
+                                <input type="hidden" name="id" value="@producto.Id" />
+                                <button type="submit" class="action-button @(producto.Activo ? "deactivate" : "activate")" aria-label="@(producto.Activo ? "Desactivar" : "Activar") @producto.Nombre">@(producto.Activo ? "Desactivar" : "Activar")</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

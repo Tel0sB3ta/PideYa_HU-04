@@ -1,0 +1,35 @@
+@model IReadOnlyList<Producto>
+@{
+    ViewData["Title"] = "Menú estudiantil";
+    var cultura = CultureInfo.GetCultureInfo("es-GT");
+}
+<section class="page-heading student-heading">
+    <div>
+        <h1>Menú estudiantil</h1>
+        <p>Consulta los productos disponibles hoy en la cafetería.</p>
+    </div>
+    <span class="status active"><i class="dot green"></i> @Model.Count disponibles</span>
+</section>
+
+@if (Model.Count == 0)
+{
+    <section class="surface empty">
+        <h2>Por ahora no hay productos disponibles.</h2>
+        <p>Vuelve más tarde para consultar el menú.</p>
+    </section>
+}
+else
+{
+    <div class="product-grid">
+        @foreach (var producto in Model)
+        {
+            <article class="product-card" data-product-id="@producto.Id">
+                <span class="status active"><i class="dot green"></i> Disponible</span>
+                <div class="product-card-info">
+                    <h2>@producto.Nombre</h2>
+                    <span class="menu-price">Q @producto.Precio.ToString("N2", cultura)</span>
+                </div>
+            </article>
+        }
+    </div>
+}

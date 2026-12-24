@@ -1,0 +1,13 @@
+# .NET build artifacts
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+# Local editor and OS files
+.vscode/
+.DS_Store
+Thumbs.db
+__pycache__/
